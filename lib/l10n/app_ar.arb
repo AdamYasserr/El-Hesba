@@ -1,7 +1,9 @@
 {
   "@@locale": "ar",
   "appName": "الحسبة",
-  "@appName": {"description": "App name"},
+  "@appName": {
+    "description": "App name"
+  },
   "navHome": "الرئيسية",
   "navAdd": "إضافة",
   "navBudget": "الميزانية",
@@ -36,5 +38,7 @@
   "authGenericError": "تعذّر تسجيل الدخول. تحقق من البيانات وحاول مرة أخرى.",
   "authNotConfigured": "لم يتم ضبط Supabase. شغّل التطبيق مع ملف env.json (راجع README).",
   "authSignOut": "تسجيل الخروج",
-  "switchLanguage": "English"
+  "switchLanguage": "English",
+  "introTagline": "حسبتك صح، وخطوتك الجاية واضحة",
+  "introSkip": "تخطي"
 }

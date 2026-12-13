@@ -5,9 +5,10 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../l10n/gen/app_localizations.dart';
 
-/// Responsive app frame.
+/// Responsive app frame. Navigation is emerald structure with a gold active
+/// tab.
 ///
-/// - Phone (< 600): bottom navigation bar.
+/// - Phone (< 600): floating pill bottom bar.
 /// - Tablet (600 to 900): compact navigation rail.
 /// - Laptop (>= 900): extended sidebar with labels.
 class AppShell extends StatelessWidget {
@@ -36,18 +37,49 @@ class AppShell extends StatelessWidget {
         final width = constraints.maxWidth;
         if (width < Breakpoints.tablet) {
           return Scaffold(
+            extendBody: true,
             body: navigationShell,
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: navigationShell.currentIndex,
-              onDestinationSelected: _onSelect,
-              destinations: [
-                for (final d in destinations)
-                  NavigationDestination(
-                    icon: Icon(d.icon),
-                    selectedIcon: Icon(d.selectedIcon),
-                    label: d.label,
+            bottomNavigationBar: SafeArea(
+              minimum: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              child: Center(
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 460),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusPill,
+                      ),
+                      border: Border.all(color: AppColors.emeraldLine),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x590A1F1A),
+                          blurRadius: 30,
+                          offset: Offset(0, 10),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusPill,
+                      ),
+                      child: NavigationBar(
+                        selectedIndex: navigationShell.currentIndex,
+                        onDestinationSelected: _onSelect,
+                        destinations: [
+                          for (final d in destinations)
+                            NavigationDestination(
+                              icon: Icon(d.icon),
+                              selectedIcon: Icon(d.selectedIcon),
+                              label: d.label,
+                              tooltip: d.label,
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
-              ],
+                ),
+              ),
             ),
           );
         }
@@ -58,6 +90,7 @@ class AppShell extends StatelessWidget {
             children: [
               NavigationRail(
                 extended: extended,
+                minExtendedWidth: 240,
                 selectedIndex: navigationShell.currentIndex,
                 onDestinationSelected: _onSelect,
                 labelType: extended
@@ -65,11 +98,7 @@ class AppShell extends StatelessWidget {
                     : NavigationRailLabelType.all,
                 leading: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
-                  child: Text(
-                    l10n.appName,
-                    style: Theme.of(context).textTheme.titleLarge
-                        ?.copyWith(color: AppColors.nile),
-                  ),
+                  child: _Wordmark(label: l10n.appName, compact: !extended),
                 ),
                 destinations: [
                   for (final d in destinations)
@@ -80,12 +109,43 @@ class AppShell extends StatelessWidget {
                     ),
                 ],
               ),
-              const VerticalDivider(width: 1),
               Expanded(child: navigationShell),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+/// Gold dot plus the app name, on emerald.
+class _Wordmark extends StatelessWidget {
+  const _Wordmark({required this.label, required this.compact});
+
+  final String label;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleLarge?.copyWith(
+      color: AppColors.onDark,
+      fontWeight: FontWeight.w700,
+      fontSize: compact ? 16 : 22,
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: compact ? 10 : 14,
+          height: compact ? 10 : 14,
+          decoration: const BoxDecoration(
+            color: AppColors.goldOnDark,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Text(label, style: style),
+      ],
     );
   }
 }

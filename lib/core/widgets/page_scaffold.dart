@@ -43,7 +43,13 @@ class PageScaffold extends ConsumerWidget {
             maxWidth: AppSpacing.contentMaxWidth,
           ),
           child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            // Bottom inset clears the floating phone nav bar.
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.md + MediaQuery.paddingOf(context).bottom,
+            ),
             children: children,
           ),
         ),

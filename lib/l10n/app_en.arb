@@ -35,5 +35,13 @@
   "authGenericError": "Couldn't sign in. Check your details and try again.",
   "authNotConfigured": "Supabase isn't configured. Run the app with an env.json file (see README).",
   "authSignOut": "Sign out",
-  "switchLanguage": "العربية"
+  "switchLanguage": "العربية",
+  "introTagline": "Your money, figured out",
+  "introSkip": "Skip",
+  "@introTagline": {
+    "description": "Tagline on the startup intro, under the wordmark."
+  },
+  "@introSkip": {
+    "description": "Button that skips the startup intro."
+  }
 }

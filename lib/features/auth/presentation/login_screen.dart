@@ -99,7 +99,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   children: [
                     Text(
                       l10n.appName,
-                      style: text.displaySmall?.copyWith(color: AppColors.nile),
+                      style: text.displaySmall?.copyWith(
+                        color: AppColors.emerald,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(l10n.authSubtitle, style: text.bodyLarge),
@@ -182,7 +184,7 @@ class _Notice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isError ? AppColors.deficit : AppColors.nile;
+    final color = isError ? AppColors.deficit : AppColors.emerald;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
