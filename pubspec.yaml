@@ -1,0 +1,30 @@
+name: al_hesba
+description: "Al Hesba: personal finance and financial health for Egypt."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  google_fonts: ^9.0.0
+  intl: ^0.20.3
+  material_ui: ^1.1.0
+  sms_parser:
+    path: packages/sms_parser
+  supabase_flutter: ^2.18.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
